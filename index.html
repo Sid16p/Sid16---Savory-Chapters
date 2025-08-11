@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Chapters - Discover Your Next Favorite Meal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><i class="fas fa-utensils"></i> Savory Chapters</h1>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="favorites.html" class="nav-link">Favorites</a>
+                    <a href="add-recipe.html" class="nav-link">Add Recipe</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="search-icon" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn-secondary" id="loginBtn">Login</a>
+                        <a href="profile.html" class="btn-primary user-profile" id="profileBtn" style="display: none;">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="mobile-search" id="mobileSearch">
+                <div class="search-container">
+                    <input type="text" placeholder="Search for recipes..." id="mobileSearchInput">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">Discover Your Next Favorite Meal</h1>
+                <p class="hero-subtitle">Find recipes by ingredients, cuisine, or cooking time</p>
+                
+                <div class="hero-search">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search for chicken curry, pasta, vegan..." id="heroSearchInput">
+                        <button class="search-btn" id="heroSearchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalRecipes">0</span>
+                        <span class="stat-label">Recipes</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Cuisines</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10k+</span>
+                        <span class="stat-label">Happy Cooks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Filter Categories -->
+    <section class="quick-filters">
+        <div class="container">
+            <h2>Browse by Category</h2>
+            <div class="filter-grid">
+                <div class="filter-card" data-filter="italian">
+                    <div class="filter-icon">🍝</div>
+                    <h3>Italian</h3>
+                </div>
+                <div class="filter-card" data-filter="indian">
+                    <div class="filter-icon">🌶️</div>
+                    <h3>Indian</h3>
+                </div>
+                <div class="filter-card" data-filter="vegan">
+                    <div class="filter-icon">🥗</div>
+                    <h3>Vegan</h3>
+                </div>
+                <div class="filter-card" data-filter="desserts">
+                    <div class="filter-icon">🍰</div>
+                    <h3>Desserts</h3>
+                </div>
+                <div class="filter-card" data-filter="quick">
+                    <div class="filter-icon">⏱️</div>
+                    <h3>Under 15 mins</h3>
+                </div>
+                <div class="filter-card" data-filter="healthy">
+                    <div class="filter-icon">🥑</div>
+                    <h3>Healthy</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Recipes Carousel -->
+    <section class="featured-recipes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Recipes</h2>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" id="featuredPrev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" id="featuredNext">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="recipe-carousel" id="featuredCarousel">
+                    <!-- Featured recipes will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe of the Day -->
+    <section class="recipe-of-day">
+        <div class="container">
+            <h2>Recipe of the Day</h2>
+            <div class="featured-recipe-card" id="recipeOfDay">
+                <!-- Recipe of the day will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Recipes -->
+    <section class="trending-recipes">
+        <div class="container">
+            <h2>Trending Recipes</h2>
+            <div class="recipe-grid" id="trendingGrid">
+                <!-- Trending recipes will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Features -->
+    <section class="interactive-features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card surprise-me">
+                    <div class="feature-icon">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <h3>Surprise Me!</h3>
+                    <p>Get a random recipe instantly</p>
+                    <button class="btn-primary" id="surpriseBtn">Try Now</button>
+                </div>
+                
+                <div class="feature-card recipe-quiz">
+                    <div class="feature-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>What Should You Eat?</h3>
+                    <p>Take our quick quiz for personalized suggestions</p>
+                    <button class="btn-secondary" id="quizBtn">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Get Weekly Recipes in Your Inbox</h2>
+                <p>Join thousands of home cooks getting fresh recipe ideas delivered weekly</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Savory Chapters</h3>
+                    <p>Cooking made easy, one recipe at a time.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="add-recipe.html">Share Recipe</a></li>
+                        <li><a href="favorites.html">My Favorites</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?filter=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?filter=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?filter=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?filter=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Savory Chapters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>What Should You Eat Today?</h3>
+                <button class="close-btn" id="closeQuiz">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="quizBody">
+                <!-- Quiz content will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

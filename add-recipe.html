@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Recipe - Savory Chapters</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="index.html"><i class="fas fa-utensils"></i> Savory Chapters</a></h1>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="favorites.html" class="nav-link">Favorites</a>
+                    <a href="add-recipe.html" class="nav-link active">Add Recipe</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="search-icon" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn-secondary" id="loginBtn">Login</a>
+                        <a href="profile.html" class="btn-primary user-profile" id="profileBtn" style="display: none;">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Share Your Recipe</h1>
+            <p>Be our next MasterChef! Share your favorite recipe with the world</p>
+        </div>
+    </section>
+
+    <!-- Add Recipe Form -->
+    <section class="add-recipe-form">
+        <div class="container">
+            <form id="addRecipeForm" class="recipe-form">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h2><i class="fas fa-info-circle"></i> Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeName">Recipe Name *</label>
+                            <input type="text" id="recipeName" name="recipeName" required placeholder="Enter recipe name">
+                        </div>
+                        <div class="form-group">
+                            <label for="cuisine">Cuisine *</label>
+                            <select id="cuisine" name="cuisine" required>
+                                <option value="">Select Cuisine</option>
+                                <option value="italian">Italian</option>
+                                <option value="indian">Indian</option>
+                                <option value="chinese">Chinese</option>
+                                <option value="mexican">Mexican</option>
+                                <option value="american">American</option>
+                                <option value="thai">Thai</option>
+                                <option value="french">French</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="difficulty">Difficulty Level *</label>
+                            <select id="difficulty" name="difficulty" required>
+                                <option value="">Select Difficulty</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="servings">Servings *</label>
+                            <input type="number" id="servings" name="servings" min="1" max="20" required placeholder="4">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prepTime">Preparation Time (minutes) *</label>
+                            <input type="number" id="prepTime" name="prepTime" min="1" required placeholder="15">
+                        </div>
+                        <div class="form-group">
+                            <label for="cookTime">Cooking Time (minutes) *</label>
+                            <input type="number" id="cookTime" name="cookTime" min="1" required placeholder="30">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Short Description</label>
+                        <textarea id="description" name="description" rows="3" placeholder="A brief description of your recipe..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-section">
+                    <h2><i class="fas fa-image"></i> Recipe Image</h2>
+                    <div class="image-upload">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <small>PNG, JPG or JPEG (max 5MB)</small>
+                        </div>
+                        <input type="file" id="recipeImage" name="recipeImage" accept="image/*" style="display: none;">
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Recipe preview">
+                            <button type="button" class="remove-image" id="removeImage">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredients -->
+                <div class="form-section">
+                    <h2><i class="fas fa-list"></i> Ingredients</h2>
+                    <div class="ingredients-container" id="ingredientsContainer">
+                        <div class="ingredient-item">
+                            <input type="text" name="ingredients[]" placeholder="e.g., 2 cups flour" required>
+                            <button type="button" class="remove-ingredient" style="display: none;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-ingredient" id="addIngredient">
+                        <i class="fas fa-plus"></i> Add Ingredient
+                    </button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="form-section">
+                    <h2><i class="fas fa-clipboard-list"></i> Instructions</h2>
+                    <div class="instructions-container" id="instructionsContainer">
+                        <div class="instruction-item">
+                            <div class="instruction-number">1</div>
+                            <textarea name="instructions[]" placeholder="Describe the first step..." required rows="3"></textarea>
+                            <button type="button" class="remove-instruction" style="display: none;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-instruction" id="addInstruction">
+                        <i class="fas fa-plus"></i> Add Step
+                    </button>
+                </div>
+
+                <!-- Optional Information -->
+                <div class="form-section">
+                    <h2><i class="fas fa-plus-circle"></i> Optional Information</h2>
+                    
+                    <!-- Tags -->
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <div class="tags-container">
+                            <div class="tag-option">
+                                <input type="checkbox" id="vegan" name="tags[]" value="vegan">
+                                <label for="vegan">Vegan</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="vegetarian" name="tags[]" value="vegetarian">
+                                <label for="vegetarian">Vegetarian</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="glutenFree" name="tags[]" value="gluten-free">
+                                <label for="glutenFree">Gluten Free</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="dairyFree" name="tags[]" value="dairy-free">
+                                <label for="dairyFree">Dairy Free</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="lowCarb" name="tags[]" value="low-carb">
+                                <label for="lowCarb">Low Carb</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="healthy" name="tags[]" value="healthy">
+                                <label for="healthy">Healthy</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nutrition Information -->
+                    <div class="nutrition-section">
+                        <h3>Nutrition Information (per serving)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calories">Calories</label>
+                                <input type="number" id="calories" name="calories" min="0" placeholder="250">
+                            </div>
+                            <div class="form-group">
+                                <label for="protein">Protein (g)</label>
+                                <input type="number" id="protein" name="protein" min="0" step="0.1" placeholder="15.5">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="carbs">Carbohydrates (g)</label>
+                                <input type="number" id="carbs" name="carbs" min="0" step="0.1" placeholder="30.2">
+                            </div>
+                            <div class="form-group">
+                                <label for="fat">Fat (g)</label>
+                                <input type="number" id="fat" name="fat" min="0" step="0.1" placeholder="12.8">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="saveDraft">
+                        <i class="fas fa-save"></i> Save Draft
+                    </button>
+                    <button type="button" class="btn-secondary" id="previewRecipe">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-upload"></i> Submit Recipe
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Preview Modal -->
+    <div class="modal large" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Recipe Preview</h3>
+                <button class="close-btn" id="closePreview">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="previewBody">
+                <!-- Recipe preview content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header success">
+                <h3><i class="fas fa-check-circle"></i> Recipe Submitted!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for sharing your recipe! It has been saved and will be reviewed soon.</p>
+                <div class="success-actions">
+                    <button class="btn-secondary" id="addAnother">Add Another Recipe</button>
+                    <button class="btn-primary" id="viewRecipe">View Recipe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Savory Chapters</h3>
+                    <p>Cooking made easy, one recipe at a time.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="add-recipe.html">Share Recipe</a></li>
+                        <li><a href="favorites.html">My Favorites</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?filter=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?filter=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?filter=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?filter=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Savory Chapters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/add-recipe.js"></script>
+</body>
+</html>

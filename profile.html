@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Savory Chapters</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="index.html"><i class="fas fa-utensils"></i> Savory Chapters</a></h1>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="favorites.html" class="nav-link">Favorites</a>
+                    <a href="add-recipe.html" class="nav-link">Add Recipe</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="search-icon" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="profile.html" class="btn-primary user-profile active">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img id="profileAvatar" src="https://via.placeholder.com/120" alt="Profile Picture">
+                        <button class="change-avatar" id="changeAvatar">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h1 id="profileName">Welcome, Chef!</h1>
+                        <p id="profileEmail">user@example.com</p>
+                        <p class="join-date">Member since <span id="joinDate">January 2025</span></p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="savedRecipes">0</span>
+                                <span class="stat-label">Saved Recipes</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="submittedRecipes">0</span>
+                                <span class="stat-label">Submitted Recipes</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="cookingStreak">0</span>
+                                <span class="stat-label">Cooking Streak</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn-secondary" id="editProfile">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                        <button class="btn-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Navigation -->
+            <div class="profile-navigation">
+                <button class="nav-tab active" data-tab="saved">
+                    <i class="fas fa-heart"></i> Saved Recipes
+                </button>
+                <button class="nav-tab" data-tab="submitted">
+                    <i class="fas fa-utensils"></i> My Recipes
+                </button>
+                <button class="nav-tab" data-tab="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button class="nav-tab" data-tab="activity">
+                    <i class="fas fa-chart-line"></i> Activity
+                </button>
+            </div>
+
+            <!-- Profile Content Tabs -->
+            <div class="profile-content">
+                <!-- Saved Recipes Tab -->
+                <div class="tab-content active" id="savedTab">
+                    <div class="section-header">
+                        <h2>Your Saved Recipes</h2>
+                        <div class="view-actions">
+                            <select id="savedSort">
+                                <option value="recent">Most Recent</option>
+                                <option value="name">Name A-Z</option>
+                                <option value="cuisine">Cuisine</option>
+                                <option value="time">Cooking Time</option>
+                            </select>
+                            <a href="favorites.html" class="btn-secondary">View All</a>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-grid" id="savedRecipesGrid">
+                        <!-- Saved recipes will be dynamically loaded -->
+                    </div>
+                </div>
+
+                <!-- Submitted Recipes Tab -->
+                <div class="tab-content" id="submittedTab">
+                    <div class="section-header">
+                        <h2>Recipes You've Shared</h2>
+                        <div class="view-actions">
+                            <select id="submittedSort">
+                                <option value="recent">Most Recent</option>
+                                <option value="popular">Most Popular</option>
+                                <option value="name">Name A-Z</option>
+                            </select>
+                            <a href="add-recipe.html" class="btn-primary">Add New Recipe</a>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-grid" id="submittedRecipesGrid">
+                        <!-- Submitted recipes will be dynamically loaded -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="settingsTab">
+                    <div class="settings-sections">
+                        <!-- Account Settings -->
+                        <div class="settings-section">
+                            <h3><i class="fas fa-user"></i> Account Information</h3>
+                            <form id="accountSettingsForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="settingsFirstName">First Name</label>
+                                        <input type="text" id="settingsFirstName" placeholder="Enter first name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settingsLastName">Last Name</label>
+                                        <input type="text" id="settingsLastName" placeholder="Enter last name">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settingsEmail">Email Address</label>
+                                    <input type="email" id="settingsEmail" placeholder="Enter email">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settingsBio">Bio</label>
+                                    <textarea id="settingsBio" rows="3" placeholder="Tell us about your cooking journey..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <!-- Password Settings -->
+                        <div class="settings-section">
+                            <h3><i class="fas fa-lock"></i> Password & Security</h3>
+                            <form id="passwordSettingsForm">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" placeholder="Enter current password">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confirmNewPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Update Password</button>
+                            </form>
+                        </div>
+
+                        <!-- Preferences Settings -->
+                        <div class="settings-section">
+                            <h3><i class="fas fa-sliders-h"></i> Preferences</h3>
+                            <div class="preference-group">
+                                <div class="preference-item">
+                                    <div class="preference-info">
+                                        <h4>Dark Mode</h4>
+                                        <p>Switch between light and dark themes</p>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="darkModeToggle">
+                                        <label for="darkModeToggle"></label>
+                                    </div>
+                                </div>
+                                
+                                <div class="preference-item">
+                                    <div class="preference-info">
+                                        <h4>Email Notifications</h4>
+                                        <p>Receive weekly recipe updates and cooking tips</p>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <label for="emailNotifications"></label>
+                                    </div>
+                                </div>
+                                
+                                <div class="preference-item">
+                                    <div class="preference-info">
+                                        <h4>Recipe Recommendations</h4>
+                                        <p>Get personalized recipe suggestions</p>
+                                    </div>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="recipeRecommendations" checked>
+                                        <label for="recipeRecommendations"></label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dietary-preferences">
+                                <h4>Dietary Preferences</h4>
+                                <div class="dietary-tags">
+                                    <label class="dietary-tag">
+                                        <input type="checkbox" name="dietary[]" value="vegetarian">
+                                        <span>Vegetarian</span>
+                                    </label>
+                                    <label class="dietary-tag">
+                                        <input type="checkbox" name="dietary[]" value="vegan">
+                                        <span>Vegan</span>
+                                    </label>
+                                    <label class="dietary-tag">
+                                        <input type="checkbox" name="dietary[]" value="gluten-free">
+                                        <span>Gluten-Free</span>
+                                    </label>
+                                    <label class="dietary-tag">
+                                        <input type="checkbox" name="dietary[]" value="dairy-free">
+                                        <span>Dairy-Free</span>
+                                    </label>
+                                    <label class="dietary-tag">
+                                        <input type="checkbox" name="dietary[]" value="low-carb">
+                                        <span>Low-Carb</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Actions -->
+                        <div class="settings-section danger">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Account Actions</h3>
+                            <div class="danger-actions">
+                                <button class="btn-danger" id="deleteAccount">
+                                    <i class="fas fa-trash"></i> Delete Account
+                                </button>
+                                <p class="danger-text">This action cannot be undone. All your data will be permanently deleted.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Tab -->
+                <div class="tab-content" id="activityTab">
+                    <div class="activity-overview">
+                        <h3>Your Cooking Activity</h3>
+                        <div class="activity-stats">
+                            <div class="activity-stat">
+                                <i class="fas fa-calendar-week"></i>
+                                <div>
+                                    <span class="stat-number">7</span>
+                                    <span class="stat-label">Days Active This Week</span>
+                                </div>
+                            </div>
+                            <div class="activity-stat">
+                                <i class="fas fa-fire"></i>
+                                <div>
+                                    <span class="stat-number">15</span>
+                                    <span class="stat-label">Day Cooking Streak</span>
+                                </div>
+                            </div>
+                            <div class="activity-stat">
+                                <i class="fas fa-star"></i>
+                                <div>
+                                    <span class="stat-number">125</span>
+                                    <span class="stat-label">Cooking Points</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activityList">
+                            <!-- Recent activity items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="close-btn" id="closeEditProfile">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFirstName">First Name</label>
+                            <input type="text" id="editFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editLastName">Last Name</label>
+                            <input type="text" id="editLastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBio">Bio</label>
+                        <textarea id="editBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancelEdit">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal" id="deleteAccountModal">
+        <div class="modal-content">
+            <div class="modal-header danger">
+                <h3><i class="fas fa-exclamation-triangle"></i> Delete Account</h3>
+                <button class="close-btn" id="closeDeleteAccount">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Are you sure you want to delete your account?</strong></p>
+                <p>This action will permanently delete:</p>
+                <ul>
+                    <li>Your profile information</li>
+                    <li>All saved recipes</li>
+                    <li>All submitted recipes</li>
+                    <li>Your cooking activity and statistics</li>
+                </ul>
+                <p class="danger-text">This action cannot be undone.</p>
+                
+                <div class="form-group">
+                    <label for="deleteConfirmation">Type "DELETE" to confirm:</label>
+                    <input type="text" id="deleteConfirmation" placeholder="DELETE">
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelDelete">Cancel</button>
+                    <button type="button" class="btn-danger" id="confirmDelete" disabled>Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Savory Chapters</h3>
+                    <p>Cooking made easy, one recipe at a time.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="add-recipe.html">Share Recipe</a></li>
+                        <li><a href="favorites.html">My Favorites</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?filter=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?filter=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?filter=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?filter=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Savory Chapters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

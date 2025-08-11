@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites - Savory Chapters</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="index.html"><i class="fas fa-utensils"></i> Savory Chapters</a></h1>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="favorites.html" class="nav-link active">Favorites</a>
+                    <a href="add-recipe.html" class="nav-link">Add Recipe</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="search-icon" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn-secondary" id="loginBtn">Login</a>
+                        <a href="profile.html" class="btn-primary user-profile" id="profileBtn" style="display: none;">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header favorites-header">
+        <div class="container">
+            <h1><i class="fas fa-heart"></i> My Favorite Recipes</h1>
+            <p>All the recipes you've saved in one place — ready when you are</p>
+            <div class="favorites-count" id="favoritesCount">
+                You have <span id="favoriteNumber">0</span> saved recipes
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites Controls -->
+    <section class="favorites-controls">
+        <div class="container">
+            <div class="controls-row">
+                <div class="sort-options">
+                    <label for="favoritesSort">Sort by:</label>
+                    <select id="favoritesSort">
+                        <option value="recent">Most Recently Added</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="time">Cooking Time</option>
+                        <option value="difficulty">Difficulty</option>
+                    </select>
+                </div>
+
+                <div class="filter-options">
+                    <label for="favoritesFilter">Filter:</label>
+                    <select id="favoritesFilter">
+                        <option value="">All Cuisines</option>
+                        <option value="italian">Italian</option>
+                        <option value="indian">Indian</option>
+                        <option value="chinese">Chinese</option>
+                        <option value="mexican">Mexican</option>
+                        <option value="american">American</option>
+                        <option value="thai">Thai</option>
+                        <option value="french">French</option>
+                    </select>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bulk-actions" id="bulkActions" style="display: none;">
+                <button class="btn-danger" id="removeSelected">
+                    <i class="fas fa-trash"></i> Remove Selected
+                </button>
+                <button class="btn-secondary" id="clearSelection">
+                    Clear Selection
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites Content -->
+    <section class="favorites-content">
+        <div class="container">
+            <!-- Favorites Grid -->
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorites will be dynamically loaded -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fas fa-heart-broken"></i>
+                </div>
+                <h3>No favorite recipes yet</h3>
+                <p>Looks like you haven't saved any recipes yet. Start exploring and click the ❤️ to save your favorites!</p>
+                <a href="recipes.html" class="btn-primary">
+                    <i class="fas fa-search"></i> Browse Recipes
+                </a>
+            </div>
+
+            <!-- Week Menu Section -->
+            <div class="week-menu" id="weekMenu" style="display: none;">
+                <h3><i class="fas fa-calendar-week"></i> This Week's Menu</h3>
+                <div class="week-menu-grid" id="weekMenuGrid">
+                    <!-- Week menu items -->
+                </div>
+                <button class="btn-secondary" id="planWeekMenu">
+                    <i class="fas fa-plus"></i> Plan Week Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meal Planning Modal -->
+    <div class="modal" id="mealPlanModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-alt"></i> Plan Your Week</h3>
+                <button class="close-btn" id="closeMealPlan">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="meal-planning-calendar">
+                    <div class="day-slot" data-day="monday">
+                        <h4>Monday</h4>
+                        <div class="meal-slot" data-meal="breakfast">
+                            <span class="meal-label">Breakfast</span>
+                            <div class="meal-recipe" data-day="monday" data-meal="breakfast">
+                                <i class="fas fa-plus"></i> Add Recipe
+                            </div>
+                        </div>
+                        <div class="meal-slot" data-meal="lunch">
+                            <span class="meal-label">Lunch</span>
+                            <div class="meal-recipe" data-day="monday" data-meal="lunch">
+                                <i class="fas fa-plus"></i> Add Recipe
+                            </div>
+                        </div>
+                        <div class="meal-slot" data-meal="dinner">
+                            <span class="meal-label">Dinner</span>
+                            <div class="meal-recipe" data-day="monday" data-meal="dinner">
+                                <i class="fas fa-plus"></i> Add Recipe
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Repeat for other days -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="clearMealPlan">Clear All</button>
+                    <button class="btn-primary" id="saveMealPlan">Save Plan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Savory Chapters</h3>
+                    <p>Cooking made easy, one recipe at a time.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="add-recipe.html">Share Recipe</a></li>
+                        <li><a href="favorites.html">My Favorites</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?filter=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?filter=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?filter=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?filter=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Savory Chapters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/favorites.js"></script>
+</body>
+</html>

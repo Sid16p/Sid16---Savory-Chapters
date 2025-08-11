@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Savory Chapters</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1><a href="index.html"><i class="fas fa-utensils"></i> Savory Chapters</a></h1>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="recipes.html" class="nav-link">Recipes</a>
+                    <a href="favorites.html" class="nav-link">Favorites</a>
+                    <a href="add-recipe.html" class="nav-link">Add Recipe</a>
+                    <a href="about.html" class="nav-link active">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="search-icon" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn-secondary" id="loginBtn">Login</a>
+                        <a href="profile.html" class="btn-primary user-profile" id="profileBtn" style="display: none;">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Savory Chapters</h1>
+                <p class="hero-subtitle">Where Cooking Meets Fun!</p>
+                <p class="hero-description">Your ultimate destination for discovering, sharing, and creating amazing recipes from around the world</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="our-story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Our Story</h2>
+                    <div class="story-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2020</div>
+                            <div class="timeline-content">
+                                <h3>The Beginning</h3>
+                                <p>It all started during the pandemic when friends kept asking for our family recipes. We realized there was a need for a platform where people could easily discover and share their culinary adventures.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2021</div>
+                            <div class="timeline-content">
+                                <h3>Growing Community</h3>
+                                <p>What began as a small collection of family recipes grew into a vibrant community of food enthusiasts from all corners of the world, each contributing their unique flavors and cooking wisdom.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2025</div>
+                            <div class="timeline-content">
+                                <h3>Today</h3>
+                                <p>Savory Chapters has become a trusted companion for home cooks everywhere, featuring thousands of recipes, cooking tips, and a supportive community that celebrates the joy of cooking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-utensils"></i>
+                        <p>Cooking brings people together</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Inspire Creativity</h3>
+                    <p>We believe cooking is an art form that brings joy and creativity to everyday life. Our platform inspires you to experiment with new flavors and techniques.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Build Community</h3>
+                    <p>Food connects cultures and creates memories. We're building a global community where recipes and stories are shared with love and enthusiasm.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Promote Wellness</h3>
+                    <p>Healthy cooking starts at home. We promote nutritious, wholesome recipes that nourish both body and soul while being delicious and accessible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You'll Find Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2>What You'll Find Here</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🍝</div>
+                    <h3>Global Cuisines</h3>
+                    <p>Explore authentic recipes from Italian pasta to Indian curries, Mexican street food to French desserts</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Quick & Easy Meals</h3>
+                    <p>Find recipes for busy weeknights, 15-minute meals, and one-pot wonders that save time without sacrificing flavor</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Healthy Options</h3>
+                    <p>Discover nutritious recipes for every dietary need - vegan, gluten-free, keto, and everything in between</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🍪</div>
+                    <h3>Baking & Desserts</h3>
+                    <p>From simple cookies to elaborate cakes, find sweet treats that will impress family and friends</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+                    <h3>Cooking Tips & Tricks</h3>
+                    <p>Learn professional techniques, kitchen hacks, and ingredient substitutions to elevate your cooking game</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile-Friendly</h3>
+                    <p>Cook anywhere with our responsive design that works perfectly on your phone, tablet, or desktop</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2>Meet the Creators</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3>Chef Sarah Johnson</h3>
+                        <p class="member-role">Founder & Recipe Developer</p>
+                        <p class="member-bio">A passionate home cook turned culinary entrepreneur with over 10 years of experience in recipe development and food photography.</p>
+                        <div class="member-fun-facts">
+                            <h4>Fun Facts:</h4>
+                            <ul>
+                                <li>🍕 Favorite dish: Homemade sourdough pizza</li>
+                                <li>🔥 Biggest cooking fail: Set off smoke alarm making French toast</li>
+                                <li>🌶️ Secret ingredient: Always adds a pinch of cinnamon to savory dishes</li>
+                            </ul>
+                        </div>
+                        <div class="member-social">
+                            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <h2>Join Our Community</h2>
+            <p class="section-subtitle">Be part of a growing family of food enthusiasts who love to cook, share, and discover new flavors together</p>
+            
+            <div class="community-stats">
+                <div class="stat">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Registered Cooks</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5,000+</span>
+                    <span class="stat-label">Shared Recipes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100k+</span>
+                    <span class="stat-label">Happy Meals</span>
+                </div>
+            </div>
+
+            <div class="community-actions">
+                <div class="action-item">
+                    <div class="action-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3>Submit Your Recipes</h3>
+                    <p>Share your favorite family recipes and cooking creations with our community</p>
+                    <a href="add-recipe.html" class="btn-primary">Share Recipe</a>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Join Our Newsletter</h3>
+                    <p>Get weekly recipe updates, cooking tips, and seasonal inspiration delivered to your inbox</p>
+                    <button class="btn-secondary" id="newsletterSignup">Subscribe Now</button>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Follow Us</h3>
+                    <p>Stay connected on social media for daily recipe inspiration and behind-the-scenes content</p>
+                    <div class="social-buttons">
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Modal -->
+    <div class="modal" id="newsletterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Subscribe to Our Newsletter</h3>
+                <button class="close-btn" id="closeNewsletter">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Get weekly recipes, cooking tips, and seasonal inspiration delivered straight to your inbox!</p>
+                <form id="aboutNewsletterForm">
+                    <div class="form-group">
+                        <label for="newsletterEmail">Email Address</label>
+                        <input type="email" id="newsletterEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="weeklyRecipes" checked>
+                        <label for="weeklyRecipes">Weekly recipe updates</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cookingTips" checked>
+                        <label for="cookingTips">Cooking tips and techniques</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="seasonalContent">
+                        <label for="seasonalContent">Seasonal recipes and ingredients</label>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> Savory Chapters</h3>
+                    <p>Cooking made easy, one recipe at a time.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="add-recipe.html">Share Recipe</a></li>
+                        <li><a href="favorites.html">My Favorites</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?filter=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?filter=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?filter=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?filter=desserts">Desserts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Savory Chapters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Newsletter modal functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const newsletterSignup = document.getElementById('newsletterSignup');
+            const newsletterModal = document.getElementById('newsletterModal');
+            const closeNewsletter = document.getElementById('closeNewsletter');
+            const aboutNewsletterForm = document.getElementById('aboutNewsletterForm');
+
+            if (newsletterSignup) {
+                newsletterSignup.addEventListener('click', () => {
+                    newsletterModal.style.display = 'flex';
+                });
+            }
+
+            if (closeNewsletter) {
+                closeNewsletter.addEventListener('click', () => {
+                    newsletterModal.style.display = 'none';
+                });
+            }
+
+            if (aboutNewsletterForm) {
+                aboutNewsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('newsletterEmail').value;
+                    
+                    // Save to localStorage
+                    const newsletters = JSON.parse(localStorage.getItem('newsletters') || '[]');
+                    newsletters.push({
+                        email: email,
+                        subscribed: true,
+                        date: new Date().toISOString()
+                    });
+                    localStorage.setItem('newsletters', JSON.stringify(newsletters));
+                    
+                    alert('Thank you for subscribing! You\'ll receive our weekly newsletter soon.');
+                    newsletterModal.style.display = 'none';
+                    aboutNewsletterForm.reset();
+                });
+            }
+
+            // Close modal on outside click
+            newsletterModal.addEventListener('click', (e) => {
+                if (e.target === newsletterModal) {
+                    newsletterModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
